@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashin — Tezkor savdo platformasi</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav-container">
+        <div class="logo">YASHIN</div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Qidirish...">
+            <button>🔍</button>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#" onclick="showPage('home')">Mahsulotlar</a>
+            <a href="{% url 'register' %}">Kirish</a>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span id="cart-count">0</span>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+<section id="home">
+        <h2 class="section-title">Ommabop mahsulotlar</h2>
+
+        <div class="product-grid" id="product-grid">
+            {% for product in products %}
+                <div class="card">
+                    {% if product.img %}
+                        <img src="{{ product.img.url }}" alt="{{ product.title }}">
+                    {% endif %}
+
+                    <h3>{{ product.title }}</h3>
+                    <div class="price">{{ product.price }} $</div>
+                    <button>Savatga qo'shish</button>
+                </div>
+            {% empty %}
+                <p style="text-align: center; width: 100%; grid-column: span 4;">Hozircha mahsulotlar yo'q</p>
+            {% endfor %}
+        </div>
+
+<div class="pagination">
+            {% if page_obj.has_previous %}
+                <a class="page-btn" href="?page={{ page_obj.previous_page_number }}">&laquo;</a>
+            {% endif %}
+
+            {% for page in page_obj.paginator.page_range %}
+                {% if page == page_obj.number %}
+                    <span class="page-btn active">{{ page }}</span>
+                {% else %}
+                    <a class="page-btn" href="?page={{ page }}">{{ page }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <a class="page-btn" href="?page={{ page_obj.next_page_number }}">&raquo;</a>
+            {% endif %}
+        </div>
+    </section>
+
+
+    <aside id="cart-panel" class="cart-panel">
+        <div class="cart-header">
+            <h3>Savat</h3>
+            <button onclick="toggleCart()" class="close-cart">✕</button>
+        </div>
+        <div id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="total">Umumiy: <span id="cart-total">0</span> so'm</div>
+            <button class="btn-order" onclick="showPage('checkout')">Buyurtma berish</button>
+        </div>
+    </aside>
+
+    <section id="checkout" class="hidden">
+        <div class="order-auth-form">
+            <h2 class="section-title" style="text-align: center;">Buyurtmani rasmiylashtirish</h2>
+            <form id="order-form">
+                <input type="text" placeholder="Ismingizni kiriting" required class="large-input">
+                <input type="tel" placeholder="+998 90 123 45 67" required class="large-input">
+                <textarea placeholder="Yetkazib berish manzili" required class="large-input"></textarea>
+                <button type="submit" class="main-btn">Tasdiqlash</button>
+                <button type="button" class="secondary-link" onclick="showPage('home')">Orqaga qaytish</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<div id="auth-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="toggleModal('auth-modal')">&times;</span>
+        <div id="register-view" class="auth-card">
+            <h2>Ro'yxatdan o'tish</h2>
+            <input type="password" id="reg-password" placeholder="Parol" class="large-input">
+            <button class="main-btn" onclick="sendVerificationCode()">Davom etish</button>
+            <p class="switch-text">Hisobingiz bormi? <a href="#" onclick="switchAuth('login-view')">Kirish</a></p>
+        </div>
+
+        <div id="sms-view" class="auth-card hidden">
+            <h2>Tasdiqlash</h2>
+            <p style="text-align:center; color:#666;">Emailingizga yuborilgan 6 xonali kodni kiriting</p>
+            <div class="sms-inputs">
+                <input type="text" maxlength="1" class="sms-box">
+                <input type="text" maxlength="1" class="sms-box">
+                <input type="text" maxlength="1" class="sms-box">
+                <input type="text" maxlength="1" class="sms-box">
+                <input type="text" maxlength="1" class="sms-box">
+                <input type="text" maxlength="1" class="sms-box">
+            </div>
+            <button class="main-btn" onclick="verifyCode()">Tasdiqlash</button>
+            <p class="switch-text"><a href="#" onclick="switchAuth('register-view')">Orqaga qaytish</a></p>
+        </div>
+
+        <div id="login-view" class="auth-card hidden">
+            <h2>Kirish</h2>
+            <input type="text" placeholder="Email yoki Telefon" class="large-input">
+            <input type="password" placeholder="Parol" class="large-input">
+            <button class="main-btn">Kirish</button>
+            <p class="switch-text"><a href="#" onclick="switchAuth('forgot-view')">Parolni unutdingizmi?</a></p>
+            <p class="switch-text">Yangi foydalanuvchimi? <a href="#" onclick="switchAuth('register-view')">Ro'yxatdan o'tish</a></p>
+        </div>
+
+        <div id="forgot-view" class="auth-card hidden">
+            <h2>Tiklash</h2>
+            <p style="text-align:center; color:#666; margin-bottom: 15px;">Email yoki telefon raqamingizni kiriting</p>
+            <input type="text" placeholder="Email yoki Telefon" class="large-input">
+            <button class="main-btn">Yuborish</button>
+            <p class="switch-text"><a href="#" onclick="switchAuth('login-view')">Orqaga qaytish</a></p>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

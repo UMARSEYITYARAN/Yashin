@@ -1,0 +1,83 @@
+{#{% load static %}#}
+{#<!DOCTYPE html>#}
+{#<html lang="uz">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Kirish - Yashin</title>#}
+{#    <link rel="stylesheet" href="{% static 'css/style.css' %}">#}
+{#</head>#}
+{#<body class="auth-page">#}
+{#    <div class="auth-container">#}
+{#        <div class="auth-card">#}
+{#            <h1 class="logo">YASHIN</h1>#}
+{#            <h2>Tizimga kirish</h2>#}
+{##}
+{#            <form action="{% url 'login' %}" method="POST">#}
+{#                {% csrf_token %}#}
+{#                <input type="email" name="username" placeholder="Email" class="large-input" required>#}
+{#                <input type="password" name="password" placeholder="Parol" class="large-input" required>#}
+{##}
+{#                <button type="submit" class="main-btn">Kirish</button>#}
+{#            </form>#}
+{##}
+{#            <div class="auth-footer">#}
+{#                <p class="switch-text">Hisobingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'tish</a></p>#}
+{#                <p class="switch-text"><a href="{% url 'forgot_password' %}">Parolni unutdingizmi?</a></p>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#</body>#}
+{#</html>#}
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Kirish - Yashin</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <h1 class="logo" style="color: #00c853; font-weight: 900; margin-bottom: 10px;">YASHIN</h1>
+            <h2 style="margin-bottom: 10px;">Tizimga kirish</h2>
+
+            {% if form.errors %}
+                <div style="background-color: #ffebee; border-left: 4px solid #f44336; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
+                    {% for error in form.non_field_errors %}
+                        <p style="color: #d32f2f; font-size: 14px; margin: 0;">{{ error }}</p>
+                    {% endfor %}
+
+                    {% for field in form %}
+                        {% if field.errors %}
+                            {% for error in field.errors %}
+                                <p style="color: #d32f2f; font-size: 14px; margin: 0;">{{ field.label }}: {{ error }}</p>
+                            {% endfor %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form action="{% url 'login' %}" method="POST">
+                {% csrf_token %}
+
+                <div style="margin-bottom: 15px;">
+                    <input type="email" name="username" placeholder="Email manzilingiz" class="large-input" required
+                           value="{{ form.username.value|default:'' }}">
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <input type="password" name="password" placeholder="Parolingiz" class="large-input" required>
+                </div>
+
+                <button type="submit" class="main-btn">Kirish</button>
+            </form>
+
+            <div class="auth-footer" style="margin-top: 20px;">
+                <p class="switch-text">Hisobingiz yo'qmi? <a href="{% url 'register' %}" style="color: #007bff; text-decoration: none; font-weight: 600;">Ro'yxatdan o'tish</a></p>
+                <p class="switch-text" style="margin-top: 10px;"><a href="{% url 'forgot_password' %}" style="color: #666; text-decoration: none; font-size: 13px;">Parolni unutdingizmi?</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

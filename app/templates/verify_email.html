@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Emailni tasdiqlash - Yashin</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        
+        <div class="auth-card">
+            <h2>Tasdiqlash</h2>
+            <p class="info-text">Emailingizga yuborilgan 6 xonali kodni kiriting</p>
+
+            <form action="{% url 'verify_email' %}" method="POST">
+                {% csrf_token %}
+                
+                <div class="sms-inputs" id="otp-container">
+                    <input name="code" type="text" class="large-input" autofocus placeholder="6 xonali kodni yozing" required 
+                           style="text-align: center; font-size: 20px; letter-spacing: 5px;">
+                </div>
+
+                {% if error %}
+                    <p style="color: red; font-size: 14px; margin-bottom: 10px;">{{ error }}</p>
+                {% endif %}
+
+                <button class="main-btn" type="submit">Tasdiqlash</button>
+            </form>
+            <p class="switch-text" style="margin-top: 20px;">Kod kelmadimi? <a href="#">Qayta yuborish</a></p>
+            <a href="{% url 'register' %}" class="secondary-link">Orqaga qaytish</a>
+        </div>
+    </div>
+</body>
+</html>

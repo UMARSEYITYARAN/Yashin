@@ -1,0 +1,452 @@
+:root {
+    --primary: #00c853;
+    --primary-hover: #00a846;
+    --dark: #1a1a1a;
+    --light: #f5f5f5;
+    --white: #ffffff;
+    --primary-light: #6366f1;
+    --primary-dark: #312e81;
+    --accent: #f97316;
+    --accent-hover: #ea580c;
+    --bg-light: #eef2ff;
+    --bg-gray: #f8fafc;
+    --text-dark: #0f172a;
+    --text-gray: #64748b;
+
+    --border-color: #e2e8f0;
+    --danger: #ef4444;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --shadow-sm: 0 1px 3px 0 rgba(0,0,0,.1);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+    --shadow-lg: 0 10px 15px -3px rgba(67,56,202,.15), 0 4px 6px -2px rgba(67,56,202,.1);
+    --shadow-hover: 0 20px 25px -5px rgba(67,56,202,.2), 0 10px 10px -5px rgba(67,56,202,.1);
+    --transition: all .3s cubic-bezier(.4,0,.2,1);
+}
+
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background-color: var(--light); color: var(--dark); overflow-x: hidden; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.hidden { display: none !important; }
+
+/* Header */
+.header { background: var(--white); padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 24px; font-weight: 900; color: var(--primary); }
+.search-bar { flex: 0 1 400px; display: flex; }
+.search-bar input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px 0 0 8px; outline: none; }
+.search-bar button { padding: 10px 20px; background: var(--primary); border: none; color: white; border-radius: 0 8px 8px 0; cursor: pointer; }
+
+.nav-menu { display: flex; align-items: center; }
+.nav-menu a { text-decoration: none; color: var(--dark); margin-left: 20px; font-weight: 500; }
+.cart-icon { cursor: pointer; margin-left: 20px; position: relative; font-size: 20px; }
+#cart-count { position: absolute; top: -8px; right: -10px; background: #ff3d00; color: white; font-size: 11px; padding: 2px 6px; border-radius: 50%; font-weight: bold; }
+
+/* Grid */
+.section-title { margin-top: 30px; margin-bottom: 20px; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; }
+.product-card { background: var(--white); border-radius: 15px; padding: 20px; transition: 0.3s; text-align: center; }
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.product-img { width: 100%; height: 180px; background: #f9f9f9; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 60px; margin-bottom: 15px; }
+.product-name { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+.product-price { color: var(--primary); font-weight: bold; font-size: 20px; margin-bottom: 15px; }
+.btn-add { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+/* Savat Paneli */
+.cart-panel { position: fixed; right: -400px; top: 0; width: 350px; height: 100%; background: var(--white); box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: 0.4s; z-index: 500; padding: 20px; display: flex; flex-direction: column; }
+.cart-panel.active { right: 0; }
+.cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+.close-cart { background: none; border: none; font-size: 20px; cursor: pointer; }
+#cart-items { flex-grow: 1; overflow-y: auto; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+
+/* Modal va Inputlar */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; backdrop-filter: blur(3px); }
+.modal-content { background: white; width: 95%; max-width: 450px; margin: 80px auto; padding: 30px; border-radius: 20px; position: relative; box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+.close { position: absolute; right: 20px; top: 15px; cursor: pointer; font-size: 26px; color: #888; }
+
+.auth-card h2 { text-align: center; margin-bottom: 20px; }
+
+.large-input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    display: block;
+}
+.large-input:focus { border-color: var(--primary); }
+
+.input-group { display: flex; gap: 10px; width: 100%; }
+.input-group .large-input { flex: 1; }
+
+.main-btn { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.main-btn:hover { background: var(--primary-hover); }
+
+/* SMS Qutilari */
+.sms-inputs { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+.sms-box { width: 55px; height: 65px; text-align: center; font-size: 24px; font-weight: bold; border: 2px solid #ddd; border-radius: 10px; }
+
+.switch-text { text-align: center; margin-top: 20px; font-size: 14px; }
+.switch-text a { color: #007bff; text-decoration: none; font-weight: 600; }
+
+/* Checkout */
+.order-auth-form { max-width: 500px; margin: 40px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+textarea.large-input { height: 100px; resize: none; }
+.secondary-link { display: block; width: 100%; text-align: center; margin-top: 15px; background: none; border: none; color: #888; cursor: pointer; text-decoration: underline; }
+
+
+
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f5f5f5;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+}
+
+.auth-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.large-input {
+    width: 100%;
+    height: 55px;
+    margin-bottom: 15px;
+    padding: 15px;
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.sms-inputs {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.sms-box {
+    width: 45px;
+    height: 60px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+}
+
+.main-btn {
+    width: 100%;
+    height: 55px;
+    background-color: #00c853;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+/* Global sozlamalar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.large-input {
+    width: 100%;
+    height: 55px;
+    margin-bottom: 15px;
+    padding: 15px;
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: 0.3s;
+    display: block;
+    outline: none;
+}
+
+.large-input:focus {
+    border-color: #00c853;
+}
+
+.sms-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.sms-box {
+    width: 45px;
+    height: 60px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+}
+
+.sms-box:focus {
+    border-color: #00c853;
+}
+
+.main-btn {
+    width: 100%;
+    height: 55px;
+    background-color: #00c853;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background-color: #00a846;
+}
+
+.secondary-link {
+    display: block;
+    margin-top: 15px;
+    color: #888;
+    text-decoration: none;
+    font-size: 14px;
+}
+/* Bu qismlar sening kodingda bor, shunchaki yangi parol sahifasiga ham mos keladi */
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Parol kiritishda xatolik bo'lsa yoki fokus bo'lganda chiroyli ko'rinish */
+.large-input:focus {
+    border-color: #00c853;
+    box-shadow: 0 0 8px rgba(0, 200, 83, 0.1);
+}
+
+/* Tugma bosilgandagi holat (Real Madridning g'alabasidan keyingi quvonchdek) */
+.main-btn:active {
+    transform: scale(0.98);
+}
+
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 1 qatorda 4 ta card */
+    gap: 20px;
+    padding: 20px;
+}
+
+
+
+/* Cardlar konteyneri - 1 qatorda 4 tadan chiqaradi */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 20px 0;
+}
+
+/* Har bir mahsulot card'i */
+.card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); /* Yumshoq soya */
+    transition: transform 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Sichqoncha kelganda ozgina ko'tariladi */
+}
+
+/* Rasm joylashgan blok */
+.card img {
+    width: 100%;
+    max-width: 180px;
+    height: 180px;
+    object-fit: contain; /* Rasmni buzmasdan sig'diradi */
+    margin-bottom: 15px;
+    border-radius: 15px;
+}
+
+/* Mahsulot nomi */
+.card h3 {
+    font-size: 20px;
+    color: #333;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+/* Narxi */
+.card .price {
+    font-size: 22px;
+    color: #00d254; /* Yashil rang */
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Savatga qo'shish tugmasi */
+.card button {
+    width: 100%;
+    background-color: #00d254;
+    color: white;
+    border: none;
+    padding: 12px 0;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.card button:hover {
+    background-color: #00b849; /* To'qroq yashil */
+}
+
+/* Mobil qurilmalar uchun moslashtirish (Responsive) */
+@media (max-width: 1024px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .product-grid { grid-template-columns: repeat(1, 1fr); }
+}
+
+
+
+.product-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  width: 250px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.product-card .details {
+  display: none;
+  margin-top: 10px;
+  background: #f9f9f9;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+.stars {
+  color: gold;
+  font-size: 18px;
+}
+.in-stock {
+  color: green;
+  font-weight: bold;
+}
+.product-card .details {
+  display: none;
+  margin-top: 10px;
+  background: #f9f9f9;
+  padding: 8px;
+  border-radius: 5px;
+}
+.stars {
+  color: gold;
+  font-size: 18px;
+}
+.in-stock {
+  color: green;
+  font-weight: bold;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.page-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--white, #ffffff);
+    border: 2px solid var(--border-color, #e2e8f0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark, #0f172a);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.page-btn:hover {
+    border-color: var(--primary, #00c853);
+    color: var(--primary, #00c853);
+    transform: translateY(-3px); /* Tepaga ozgina sakraydi */
+}
+
+.page-btn.active {
+    background-color: var(--primary, #00c853);
+    border-color: var(--primary, #00c853);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 200, 83, 0.3); /* Yashil soya */
+    cursor: default;
+    transform: none;
+}
+
+
+
+
+
+
+
+
+
+

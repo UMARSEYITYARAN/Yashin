@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan o'tish - Yashin</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-page">
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1 class="logo" style="color: #00c853; font-weight: 900; margin-bottom: 10px;">YASHIN</h1>
+                <h2 style="margin-bottom: 10px;">Ro'yxatdan o'tish</h2>
+                <p style="color: #666; font-size: 14px; margin-bottom: 25px;">
+                    Xush kelibsiz! Iltimos, ma'lumotlaringizni kiriting.
+                </p>
+            </div>
+
+            <form action="{% url 'register' %}" method="POST" id="register-form">
+                {% csrf_token %}
+
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" name="first_name" placeholder="Ism" class="large-input" required style="flex: 1;">
+                    <input type="text" name="last_name" placeholder="Familiya" class="large-input" required style="flex: 1;">
+                </div>
+
+                <input type="email" name="email" placeholder="Email manzilingiz" class="large-input" required>
+                <input type="password" name="password1" placeholder="Parol yarating" class="large-input" required>
+                <input type="password" name="password2" placeholder="Parolni tasdiqlang" class="large-input" required>
+
+                <button type="submit" class="main-btn">Davom etish</button>
+            </form>
+
+            <div class="auth-footer" style="margin-top: 20px;">
+                <p class="switch-text">
+                    Hisobingiz bormi? <a href="{% url 'login' %}" style="color: #007bff; text-decoration: none; font-weight: 600;">Kirish</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
